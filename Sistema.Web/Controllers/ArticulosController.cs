@@ -1209,6 +1209,83 @@ namespace Sistema.Web.Controllers
                 throw;
             }
         }
+        [HttpGet("[action]/{idCategoria}")]
+        public async Task<IEnumerable<object>> InventarioPorCategoria([FromRoute] int idCategoria)
+        {
+            try
+            {
+                var sucursales = await _context.Sucursal
+                    .Select(s => s.idSucursal)
+                    .ToListAsync();
+
+                var raw = await _context.Articulos
+                    .Where(a => a.condicion == true && a.idcategoria == idCategoria)
+                    .Join(_context.SucursalArituclo,
+                          a => a.idarticulo,
+                          sa => sa.IdArticulo,
+                          (a, sa) => new { a, sa })
+                    .Join(_context.Categorias,
+                          asa => asa.a.idcategoria,
+                          c => c.idcategoria,
+                          (asa, c) => new { asa, c })
+                    .Join(_context.Sucursal,
+                          asac => asac.asa.sa.IdSucursal,
+                          s => s.idSucursal,
+                          (asac, s) => new
+                          {
+                              ArticuloId = asac.asa.a.idarticulo,
+                              Nombre = asac.asa.a.nombre,
+                              Codigo = asac.asa.a.codigo,
+                              Precio = asac.asa.a.precio_venta,
+                              PrecioCompra = asac.asa.a.precio_compra,
+                              Categoria = asac.c.nombre,
+                              IdSucursal = s.idSucursal,
+                              Stock = (asac.asa.sa.Stock == null ? 0 : asac.asa.sa.Stock) 
+                  })
+                    .ToListAsync();
+
+                var resultado = raw
+                    .GroupBy(r => new
+                    {
+                        r.ArticuloId,
+                        r.Nombre,
+                        r.Codigo,
+                        r.Precio,
+                        r.PrecioCompra,
+                        r.Categoria
+                    })
+                    .Select(g =>
+                    {
+                var totalesPorSucursal = sucursales.ToDictionary(
+                            id => id.ToString(),
+                            id => (object)(g.FirstOrDefault(x => x.IdSucursal == id)?.Stock ?? 0)
+                        );
+
+                var totalGeneral = g.Sum(x => x.Stock);
+
+                var dict = new Dictionary<string, object>(totalesPorSucursal)
+                        {
+                            ["nombre"] = g.Key.Nombre,
+                            ["codigo"] = g.Key.Codigo,
+                            ["precio"] = g.Key.Precio,
+                            ["preciocompra"] = g.Key.PrecioCompra,
+                            ["categoria"] = g.Key.Categoria,
+                            ["totalGeneral"] = totalGeneral
+                        };
+
+                        return (object)dict;
+                    })
+                    .ToList();
+
+                return resultado;
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+        }
+
+
 
         private bool ArticuloExists(int id)
         {
