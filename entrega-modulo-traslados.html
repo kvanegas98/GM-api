@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Módulo de Traslados entre Empresas</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f5f5;
+      color: #1a1a1a;
+      padding: 40px 20px;
+    }
+
+    .page {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+      color: white;
+      padding: 48px 48px 40px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 32px;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .systems-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .system-chip {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .arrow-chip {
+      display: flex;
+      align-items: center;
+      color: rgba(255,255,255,0.5);
+      font-size: 18px;
+    }
+
+    /* BODY */
+    .body {
+      padding: 40px 48px;
+    }
+
+    /* COMPONENTS */
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #888;
+      margin-bottom: 16px;
+    }
+
+    .components-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .component-card {
+      border: 1px solid #e8e8e8;
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .component-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .icon-gema { background: #e8f4fd; }
+    .icon-zona { background: #fde8f0; }
+
+    .component-card strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .component-card span {
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* FEATURES */
+    .features-section {
+      margin-bottom: 40px;
+    }
+
+    .feature-block {
+      margin-bottom: 24px;
+    }
+
+    .feature-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .feature-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #0f3460;
+      flex-shrink: 0;
+    }
+
+    .feature-header h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding-left: 18px;
+      border-left: 2px solid #f0f0f0;
+      margin-left: 3px;
+    }
+
+    .feature-list li {
+      font-size: 13px;
+      color: #555;
+      padding: 4px 0 4px 14px;
+      line-height: 1.5;
+    }
+
+    .feature-list li::before {
+      content: "—";
+      color: #ccc;
+      margin-right: 8px;
+    }
+
+    /* VALUE TABLE */
+    .value-section {
+      margin-bottom: 40px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead tr {
+      background: #f8f8f8;
+    }
+
+    thead th {
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 12px;
+      color: #555;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody td {
+      padding: 12px 16px;
+      vertical-align: top;
+    }
+
+    .td-feature {
+      font-weight: 500;
+      color: #1a1a1a;
+      width: 38%;
+    }
+
+    .td-value {
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* STATS */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      background: #f8f9fc;
+      border-radius: 10px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 26px;
+      font-weight: 700;
+      color: #0f3460;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #888;
+      line-height: 1.4;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #f8f9fc;
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #e8e8e8;
+    }
+
+    .footer-left {
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    .footer-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #2e7d32;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4caf50;
+    }
+
+    /* PRINT */
+    @media print {
+      body { background: white; padding: 0; }
+      .page { box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="header-top">
+        <div>
+          <h1>Módulo de Traslados<br>entre Empresas</h1>
+          <p>Resumen de entrega técnica — Julio 2026</p>
+        </div>
+        <div class="badge">ENTREGADO</div>
+      </div>
+      <div class="systems-row">
+        <div class="system-chip">Gema Moda</div>
+        <div class="arrow-chip">⇄</div>
+        <div class="system-chip">Zona Jeans</div>
+      </div>
+    </div>
+
+    <!-- BODY -->
+    <div class="body">
+
+      <!-- COMPONENTES -->
+      <div class="section-title">Componentes entregados</div>
+      <div class="components-grid">
+        <div class="component-card">
+          <div class="component-icon icon-gema">⚙️</div>
+          <div>
+            <strong>Gema Moda — Backend</strong>
+            <span>API con lógica de traslados</span>
+          </div>
+        </div>
+        <div class="component-card">
+          <div class="component-icon icon-gema">🖥️</div>
+          <div>
+            <strong>Gema Moda — Frontend</strong>
+            <span>Pantallas de gestión</span>
+          </div>
+        </div>
+        <div class="component-card">
+          <div class="component-icon icon-zona">⚙️</div>
+          <div>
+            <strong>Zona Jeans — Backend</strong>
+            <span>API receptora y sincronización</span>
+          </div>
+        </div>
+        <div class="component-card">
+          <div class="component-icon icon-zona">🖥️</div>
+          <div>
+            <strong>Zona Jeans — Frontend</strong>
+            <span>Pantallas de gestión</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ESTADÍSTICAS -->
+      <div class="section-title">Alcance del desarrollo</div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-number">4</div>
+          <div class="stat-label">Sistemas<br>modificados</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">10</div>
+          <div class="stat-label">Funciones<br>desarrolladas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">4</div>
+          <div class="stat-label">Tablas nuevas<br>en base de datos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2</div>
+          <div class="stat-label">Semanas de<br>desarrollo</div>
+        </div>
+      </div>
+
+      <!-- FUNCIONALIDADES -->
+      <div class="features-section">
+        <div class="section-title">Funcionalidades entregadas</div>
+
+        <div class="feature-block">
+          <div class="feature-header">
+            <div class="feature-dot"></div>
+            <h3>Traslados salientes (Gema → Zona Jeans)</h3>
+          </div>
+          <ul class="feature-list">
+            <li>Registrar productos que salen de Gema hacia Zona Jeans</li>
+            <li>Descuento automático de stock en Gema</li>
+            <li>Creación o actualización automática de productos en Zona Jeans</li>
+            <li>Si algo falla, el sistema revierte el movimiento solo — sin pérdida de datos</li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <div class="feature-header">
+            <div class="feature-dot"></div>
+            <h3>Traslados entrantes (Zona Jeans → Gema)</h3>
+          </div>
+          <ul class="feature-list">
+            <li>Recibir productos de Zona Jeans hacia Gema</li>
+            <li>Descuento en Zona y suma automática en la sucursal correcta de Gema</li>
+            <li>Detección de incompatibilidades entre sistemas con resolución manual</li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <div class="feature-header">
+            <div class="feature-dot"></div>
+            <h3>Seguimiento y control</h3>
+          </div>
+          <ul class="feature-list">
+            <li>Listado de todos los traslados con filtros por número, estado y fecha</li>
+            <li>Detalle completo de cada traslado: artículos, cantidades, usuario responsable</li>
+            <li>Historial de movimientos por artículo</li>
+            <li>Anulación de traslados con reversión automática de stock en ambos sistemas</li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <div class="feature-header">
+            <div class="feature-dot"></div>
+            <h3>Automatización y seguridad</h3>
+          </div>
+          <ul class="feature-list">
+            <li>Reintentos automáticos si falla la conexión — sin intervención manual</li>
+            <li>Bandeja de excepciones para casos que requieren revisión manual</li>
+            <li>Registro de auditoría completo: cada acción queda guardada con fecha y usuario</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- VALOR DE NEGOCIO -->
+      <div class="value-section">
+        <div class="section-title">Valor para el negocio</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Característica</th>
+              <th>Lo que significa para la operación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-feature">Stock sincronizado en tiempo real</td>
+              <td class="td-value">No hay inventario duplicado ni pérdidas por error manual al trasladar entre tiendas</td>
+            </tr>
+            <tr>
+              <td class="td-feature">Reversión automática en fallos</td>
+              <td class="td-value">Si algo sale mal en el proceso, los datos quedan correctos automáticamente en ambos sistemas</td>
+            </tr>
+            <tr>
+              <td class="td-feature">Reintentos sin intervención</td>
+              <td class="td-value">Los traslados que fallan por conexión se reintentam solos hasta 5 veces</td>
+            </tr>
+            <tr>
+              <td class="td-feature">Auditoría completa</td>
+              <td class="td-value">Cada movimiento queda registrado con usuario, fecha y detalle para control interno</td>
+            </tr>
+            <tr>
+              <td class="td-feature">Integración real entre sistemas</td>
+              <td class="td-value">No es un proceso manual — ambos sistemas se comunican directamente y de forma segura</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="footer-left">Módulo de Traslados entre Empresas &nbsp;·&nbsp; Julio 2026</div>
+      <div class="footer-status">
+        <div class="status-dot"></div>
+        Entregado y funcionando en producción
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

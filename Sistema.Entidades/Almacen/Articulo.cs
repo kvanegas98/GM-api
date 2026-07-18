@@ -22,6 +22,7 @@ namespace Sistema.Entidades.Almacen
         [Required]
         public decimal precio_compra { get; set; }
         public DateTime? fecha_hora { get; set; }
+        public int? zona_producto_id { get; set; }
 
         public Categoria categoria { get; set; }
         public ICollection<DetalleIngreso> DetallesIngresos { get; set; }

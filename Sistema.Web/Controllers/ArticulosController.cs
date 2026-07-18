@@ -87,6 +87,58 @@ namespace Sistema.Web.Controllers
 
         }
 
+        // ---------------------------------------------------------------
+        // GET api/articulos/buscar?idCategoria=2&codigo=2005&nombre=camisa&pagina=1&porPagina=20
+        // Busqueda paginada de alto rendimiento — filtro y proyeccion en SQL
+        // Devuelve el mismo shape de ArticuloViewModel para compatibilidad con el frontend
+        // ---------------------------------------------------------------
+        [HttpGet("[action]")]
+        public async Task<IActionResult> Buscar(
+            [FromQuery] int idCategoria = 0,
+            [FromQuery] string codigo = null,
+            [FromQuery] string nombre = null,
+            [FromQuery] int pagina = 1,
+            [FromQuery] int porPagina = 20)
+        {
+            if (pagina < 1) pagina = 1;
+            if (porPagina < 1 || porPagina > 200) porPagina = 20;
+
+            var query = _context.Articulos
+                .Where(a => a.condicion);
+
+            if (idCategoria > 0)
+                query = query.Where(a => a.idcategoria == idCategoria);
+
+            if (!string.IsNullOrWhiteSpace(codigo))
+                query = query.Where(a => a.codigo.Contains(codigo.Trim()));
+
+            if (!string.IsNullOrWhiteSpace(nombre))
+                query = query.Where(a => a.nombre.Contains(nombre.Trim()));
+
+            var total = await query.CountAsync();
+
+            var articulos = await query
+                .OrderBy(a => a.nombre)
+                .Skip((pagina - 1) * porPagina)
+                .Take(porPagina)
+                .Select(a => new ArticuloViewModel
+                {
+                    idarticulo    = a.idarticulo,
+                    idcategoria   = a.idcategoria,
+                    categoria     = a.categoria.nombre,
+                    codigo        = a.codigo,
+                    nombre        = a.nombre,
+                    precio_compra = a.precio_compra,
+                    precio_venta  = a.precio_venta,
+                    descripcion   = a.descripcion,
+                    condicion     = a.condicion,
+                    fecha_hora    = a.fecha_hora
+                })
+                .ToListAsync();
+
+            return Ok(new { total, pagina, porPagina, articulos });
+        }
+
         [HttpGet("[action]")]
         public async Task<IEnumerable<ArticuloViewModel>> ListarMovil()
         {

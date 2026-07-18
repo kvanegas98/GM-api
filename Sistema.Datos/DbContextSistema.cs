@@ -44,6 +44,10 @@ namespace Sistema.Datos
         public DbSet<Respuesta> Respuestas { get; set; }
         public DbSet<Mesa> Mesas { get; set; }
         public DbSet<MesaInvitado> MesaInvitados { get; set; }
+        public DbSet<TrasladoEmpresa> TrasladosEmpresa { get; set; }
+        public DbSet<TrasladoEmpresaDetalle> TrasladoEmpresaDetalles { get; set; }
+        public DbSet<TrasladoEmpresaExcepcion> TrasladoEmpresaExcepciones { get; set; }
+        public DbSet<TrasladoEmpresaLog> TrasladoEmpresaLogs { get; set; }
 
 
         public DbContextSistema(DbContextOptions<DbContextSistema> options) : base(options)
@@ -80,6 +84,10 @@ namespace Sistema.Datos
             modelBuilder.ApplyConfiguration(new RespuestaMap());
             modelBuilder.ApplyConfiguration(new MesaMap());
             modelBuilder.ApplyConfiguration(new MesaInvitadoMap());
+            modelBuilder.ApplyConfiguration(new TrasladoEmpresaMap());
+            modelBuilder.ApplyConfiguration(new TrasladoEmpresaDetalleMap());
+            modelBuilder.ApplyConfiguration(new TrasladoEmpresaExcepcionMap());
+            modelBuilder.ApplyConfiguration(new TrasladoEmpresaLogMap());
 
         }
 

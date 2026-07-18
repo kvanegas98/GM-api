@@ -33,6 +33,8 @@ namespace Sistema.Web
             services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_1);
             services.AddDbContext<DbContextSistema>(options =>
                 options.UseSqlServer(Configuration.GetConnectionString("Conexion")));
+            services.AddDbContext<DbContextZona>(options =>
+                options.UseSqlServer(Configuration.GetConnectionString("ConexionZona")));
 
             services.AddCors(options => {
                 options.AddPolicy("Todos",
@@ -54,6 +56,7 @@ namespace Sistema.Web
                     };
                 });
             services.AddMvc();
+            services.AddHostedService<Workers.RetryTrasladoWorkerService>();
 
 
         }
